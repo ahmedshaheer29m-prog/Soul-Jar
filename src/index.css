@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600&family=Noto+Sans:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", serif;
+  --font-serif: "Libre Baskerville", serif;
+  --font-display: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-pastel-blue: #E3F2FD;
+  --color-pastel-beige: #F5F0E6;
+  --color-pastel-green: #E8F5E8;
+  --color-warm-white: #FAF6F0;
+  --color-soul-ink: #3D3D3D;
+}
+
+:root {
+  --bg-primary: #FAF6F0;
+  --bg-secondary: #F5F0E6;
+  --text-primary: #3D3D3D;
+  --text-secondary: rgba(61, 61, 61, 0.6);
+  --accent-color: #3D3D3D;
+  --card-bg: rgba(255, 255, 255, 0.6);
+  --card-border: rgba(255, 255, 255, 0.4);
+  --font-family-main: "Inter", sans-serif;
+  --font-family-display: "Playfair Display", serif;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #1A1A1A;
+  --bg-secondary: #2D2D2D;
+  --text-primary: #F5F0E6;
+  --text-secondary: rgba(245, 240, 230, 0.6);
+  --accent-color: #E3F2FD;
+  --card-bg: rgba(45, 45, 45, 0.6);
+  --card-border: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='midnight'] {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --text-primary: #F1F5F9;
+  --text-secondary: rgba(241, 245, 249, 0.6);
+  --accent-color: #38BDF8;
+  --card-bg: rgba(30, 41, 59, 0.6);
+  --card-border: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='forest'] {
+  --bg-primary: #F0F4F0;
+  --bg-secondary: #E8F5E8;
+  --text-primary: #2D3D2D;
+  --text-secondary: rgba(45, 61, 45, 0.6);
+  --accent-color: #4A6741;
+  --card-bg: rgba(255, 255, 255, 0.6);
+  --card-border: rgba(255, 255, 255, 0.4);
+}
+
+[data-font='serif'] {
+  --font-family-main: "Libre Baskerville", serif;
+  --font-family-display: "Playfair Display", serif;
+}
+
+[data-font='mono'] {
+  --font-family-main: "JetBrains Mono", monospace;
+  --font-family-display: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-family-main);
+    @apply antialiased selection:bg-pastel-blue transition-colors duration-300;
+  }
+}
+
+.arabic-text {
+  font-family: var(--font-arabic);
+  direction: rtl;
+}
+
+.glass-card {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  @apply shadow-sm;
+}
+
+.emotion-btn {
+  @apply flex flex-col items-center justify-center p-4 rounded-2xl transition-all duration-300 hover:scale-105 active:scale-95;
+}

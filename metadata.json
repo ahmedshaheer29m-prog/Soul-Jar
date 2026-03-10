@@ -1,0 +1,8 @@
+{
+  "name": "SoulJar – Daily Quranic Hope",
+  "description": "A peaceful daily companion delivering Quranic verses to heal the soul and restore hope.",
+  "requestFramePermissions": [
+    "notifications",
+    "microphone"
+  ]
+}
